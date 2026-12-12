@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: bumblebee --default, dark;
+}
+
+@theme {
+  --font-sans: "Hibur Mono", system-ui, sans-serif;
+  --font-heading: "Geo", system-ui, sans-serif;
+  --font-heading-alt: "Geo", system-ui, sans-serif;
+}
+
+:root,
+[data-theme] {
+  --radius-selector: 0;
+  --radius-field: 0;
+  --radius-box: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.course {
+  --course-scroll-offset: calc(1rem + var(--course-header-height, 0px));
+}
+
+@media (width >= 48rem) {
+  .course {
+    --course-scroll-offset: 1rem;
+  }
+}
+
+.course-lesson {
+  scroll-margin-block-start: var(--course-scroll-offset);
+}
+
+.course-module:last-child > .course-lesson:last-child {
+  /* Leave room for the final topic to reach the same reading position. */
+  min-block-size: calc(100dvh - var(--course-scroll-offset) - 1rem);
+}
+
+.mockup-code.terminal-colors::before {
+  margin-inline-start: 1.25rem;
+  border-radius: 0;
+  background-color: var(--color-error);
+  box-shadow:
+    1.4em 0 var(--color-warning),
+    2.8em 0 var(--color-success);
+  opacity: 1;
+}
+
+.terminal-output::before {
+  content: none;
+}
